@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+  <meta name="theme-color" content="#1a7a45" />
+  <title>Dailizza 24/7 — Үздік фаст фуд Атырауда</title>
+  <meta name="description" content="Dailizza 24/7 — Атырау қаласындағы тәулік бойы жұмыс істейтін фаст фуд. Бургер, донер, пицца, твистер, хот-дог. Жылдам жеткізу!" />
+  <meta property="og:title" content="Dailizza 24/7 — Үздік фаст фуд 2025" />
+  <meta property="og:description" content="Бургерлер, донерлер, пицца, твистер, хот-дог — 24/7 ашық!" />
+  <meta property="og:image" content="images/logo.png" />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#home" class="brand">
+        <img src="images/logo.png" alt="Dailizza" />
+        <span class="brand-text">
+          <strong>Dailizza</strong>
+          <span data-i18n="hero_badge">24/7 · Атырау</span>
+        </span>
+      </a>
+      <nav class="nav-desktop">
+        <a href="#menu" data-i18n="nav_menu">Меню</a>
+        <a href="#delivery" data-i18n="nav_delivery">Жеткізу</a>
+        <a href="#reviews" data-i18n="section_reviews">Пікірлер</a>
+        <a href="#location" data-i18n="nav_contact">Байланыс</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" id="langSwitch">
+          <button data-lang="kz" class="active">KZ</button>
+          <button data-lang="ru">RU</button>
+        </div>
+        <button class="icon-btn" id="themeToggle" aria-label="Theme">🌙</button>
+        <a class="icon-btn" data-act="phone" href="tel:+77710552525" aria-label="Phone">📞</a>
+        <button class="icon-btn" id="cartBtn" aria-label="Cart">
+          🛒
+          <span class="cart-count hidden" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content reveal">
+            <span class="hero-badge">
+              <span class="dot"></span>
+              <span data-i18n="hero_badge">Үздік фаст фуд 2025</span>
+            </span>
+            <h1>
+              <span data-i18n="hero_title_1">Күн сайын —</span><br>
+              <span class="accent" data-i18n="hero_title_2">Күн сайын қуаныш</span>
+            </h1>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">
+              Атырау қаласындағы тәулік бойы жұмыс істейтін фаст фуд. Тапсырыс беріңіз — біз дайындаймыз!
+            </p>
+            <div class="hero-actions">
+              <a href="#menu" class="btn btn-primary">
+                <span data-i18n="btn_order">Меню көру</span> →
+              </a>
+              <a href="https://wa.me/77710552525" target="_blank" rel="noopener" class="btn btn-whatsapp">
+                <span>💬</span>
+                <span data-i18n="btn_whatsapp">WhatsApp-та жазу</span>
+              </a>
+            </div>
+            <div class="hero-phone">
+              <a href="tel:+77710552525" class="hero-phone-num">
+                +7 771 055 25 25
+                <small data-i18n="btn_call">Қоңырау шалу</small>
+              </a>
+              <span class="status-pill">
+                <span class="blink"></span>
+                <span data-i18n="status_open">Қазір ашық · 24/7</span>
+              </span>
+            </div>
+          </div>
+          <div class="hero-visual reveal">
+            <div class="hero-logo-bg">
+              <img src="images/logo.png" alt="Dailizza logo" />
+            </div>
+            <div class="float-img f1"><img src="images/burger-beef.png" alt=""></div>
+            <div class="float-img f2"><img src="images/doner.png" alt=""></div>
+            <div class="float-img f3"><img src="images/fries.png" alt=""></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">MENU</span>
+          <h2 data-i18n="section_menu">Біздің меню</h2>
+          <p data-i18n="section_menu_sub">Қалаған тағамыңды таңда — корзинаға қос — WhatsApp арқылы жібер</p>
+        </div>
+        <div class="menu-tabs" id="menuTabs"></div>
+        <div id="menuContainer"></div>
+      </div>
+    </section>
+
+    <!-- Delivery -->
+    <section id="delivery" style="background: var(--cream-2)">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">DELIVERY</span>
+          <h2 data-i18n="section_delivery">Жеткізу және алып кету</h2>
+        </div>
+        <div class="delivery-grid reveal">
+          <div class="delivery-card">
+            <span class="icon">🚀</span>
+            <h4 data-i18n="delivery_1_t">Жылдам жеткізу</h4>
+            <p data-i18n="delivery_1_d">Қалаға 30–45 минут ішінде</p>
+          </div>
+          <div class="delivery-card">
+            <span class="icon">🛍️</span>
+            <h4 data-i18n="delivery_2_t">Өзін алып кету</h4>
+            <p data-i18n="delivery_2_d">WhatsApp-қа жазып, дайын болған соң алып кетіңіз</p>
+          </div>
+          <div class="delivery-card">
+            <span class="icon">🌙</span>
+            <h4 data-i18n="delivery_3_t">Тәулік бойы</h4>
+            <p data-i18n="delivery_3_d">24/7 ашықпыз — кез келген уақытта тапсырыс</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">REVIEWS</span>
+          <h2 data-i18n="section_reviews">Клиенттер пікірі</h2>
+        </div>
+        <div class="reviews-grid reveal" id="reviewsContainer"></div>
+      </div>
+    </section>
+
+    <!-- Location -->
+    <section id="location" style="background: var(--cream-2)">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">LOCATION</span>
+          <h2 data-i18n="section_location">Бізді қалай табу керек</h2>
+        </div>
+        <div class="location-grid reveal">
+          <div class="location-info">
+            <div>
+              <h3>Dailizza 24/7</h3>
+              <p data-i18n="location_desc">Атырау қаласында, біздің мекенжайымызға келіңіз немесе жеткізуге тапсырыс беріңіз. Жұмыс уақыты: 24/7</p>
+              <div class="address-item">
+                <span class="address-icon">📍</span>
+                <div>
+                  <strong>Атырау</strong>
+                  <span data-i18n-addr>Атырау қ., Dailizza 24/7</span>
+                </div>
+              </div>
+              <div class="address-item">
+                <span class="address-icon">⏰</span>
+                <div>
+                  <strong data-i18n="footer_hours">Жұмыс уақыты</strong>
+                  <span data-i18n="footer_hours_v">24 / 7 — тоқтаусыз</span>
+                </div>
+              </div>
+              <div class="address-item">
+                <span class="address-icon">📞</span>
+                <div>
+                  <strong>+7 771 055 25 25</strong>
+                  <a href="tel:+77710552525"><span data-i18n="btn_call">Қоңырау шалу</span></a>
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href="https://2gis.kz/atyrau/geo/70000001102442551/54.023891,46.958001" target="_blank" rel="noopener" class="btn btn-primary">
+                <span>📍</span>
+                <span data-i18n="open_in_2gis">2GIS-те ашу</span>
+              </a>
+              <a href="https://wa.me/77710552525" target="_blank" rel="noopener" class="btn btn-whatsapp">
+                <span>💬</span>
+                <span data-i18n="btn_whatsapp">WhatsApp</span>
+              </a>
+            </div>
+          </div>
+          <div class="map-wrap">
+            <iframe
+              src="https://2gis.kz/atyrau/geo/70000001102442551/54.023891,46.958001"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+              title="Dailizza on 2GIS"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instagram -->
+    <section class="insta-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">@dailizza.24.7</span>
+          <h2 data-i18n="section_insta">Instagram-да біз</h2>
+        </div>
+        <div class="insta-grid reveal" id="instaGrid"></div>
+        <div class="insta-center reveal">
+          <a href="https://www.instagram.com/dailizza.24.7" target="_blank" rel="noopener" class="btn btn-accent">
+            <span>📸</span>
+            <span data-i18n="insta_follow">Жазылу @dailizza.24.7</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-brand">
+            <img src="images/logo.png" alt="Dailizza" />
+            <strong>Dailizza 24/7</strong>
+          </div>
+          <p data-i18n="footer_about">Dailizza 24/7 — Атырауда тәулік бойы жұмыс істейтін фаст фуд желісі. Әрбір тағам — сапа, дәм және қуаныш.</p>
+          <div class="social-row">
+            <a href="https://www.instagram.com/dailizza.24.7" target="_blank" rel="noopener" aria-label="Instagram">📸</a>
+            <a href="https://wa.me/77710552525" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+            <a href="https://2gis.kz/atyrau/geo/70000001102442551/54.023891,46.958001" target="_blank" rel="noopener" aria-label="2GIS">📍</a>
+            <a href="tel:+77710552525" aria-label="Phone">📞</a>
+          </div>
+        </div>
+        <div>
+          <h5 data-i18n="footer_menu">Меню</h5>
+          <ul id="footerMenu"></ul>
+        </div>
+        <div>
+          <h5 data-i18n="footer_contacts">Байланыс</h5>
+          <ul>
+            <li><a href="tel:+77710552525">+7 771 055 25 25</a></li>
+            <li><a href="https://wa.me/77710552525" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="https://www.instagram.com/dailizza.24.7" target="_blank" rel="noopener">@dailizza.24.7</a></li>
+            <li><a href="https://2gis.kz/atyrau/geo/70000001102442551/54.023891,46.958001" target="_blank" rel="noopener">2GIS</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 data-i18n="footer_hours">Жұмыс уақыты</h5>
+          <ul>
+            <li><span data-i18n="footer_hours_v">24 / 7 — тоқтаусыз</span></li>
+            <li><span data-i18n="status_open">Қазір ашық · 24/7</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer_rights">© 2025 Dailizza 24/7 — Барлық құқықтар қорғалған</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile bottom bar -->
+  <div class="mobile-bar">
+    <div class="mobile-bar-inner">
+      <a href="tel:+77710552525">
+        <span>📞</span>
+        <span data-i18n="mobile_call">Қоңырау</span>
+      </a>
+      <a href="#menu">
+        <span>📖</span>
+        <span data-i18n="mobile_menu">Меню</span>
+      </a>
+      <button class="mob-cart" id="mobCartBtn">
+        <span>🛒</span>
+        <span data-i18n="mobile_cart">Корзина</span>
+        <span class="cart-count hidden" id="mobCartCount">0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Cart drawer -->
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Cart">
+    <div class="cart-header">
+      <h3 data-i18n="cart_title">Сіздің тапсырысыңыз</h3>
+      <button class="cart-close" id="cartClose" aria-label="Close">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total">
+        <span data-i18n="cart_total">Жалпы сома:</span>
+        <strong id="cartTotal">0 ₸</strong>
+      </div>
+      <div class="cart-actions">
+        <button class="btn btn-clear" id="cartClear" data-i18n="cart_clear">Тазалау</button>
+        <button class="btn-whatsapp btn" id="cartSend">
+          <span>💬</span>
+          <span data-i18n="cart_send">WhatsApp арқылы жіберу</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
