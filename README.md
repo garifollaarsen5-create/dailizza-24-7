@@ -16,14 +16,33 @@
 - Жеткізу/алып кету ақпараты
 - Мобайл sticky bottom bar
 
-## Іске қосу
-Жай ғана `index.html` файлын браузерде ашыңыз. Build керек емес.
+## Құрылымы
+```
+dailizza-site/
+├── site/              ← сайт файлдары
+│   ├── index.html
+│   ├── styles.css
+│   ├── script.js
+│   ├── data.js
+│   └── images/
+├── vercel.json        ← Vercel config
+└── README.md
+```
+
+## Локально іске қосу
+**1-жолы:** `site/index.html` файлын браузерде екі рет басыңыз.
+
+**2-жолы (ұсынылады):** PowerShell-де:
+```powershell
+cd "c:\Users\HP\Downloads\PROJECTS\dailizza-site\site"
+python -m http.server 8000
+```
+Браузерден ашыңыз: http://localhost:8000
 
 ## Деплой (Vercel)
-1. Бұл repo-ны GitHub-қа push етіңіз.
-2. [vercel.com](https://vercel.com) → New Project → GitHub repo-ны таңдаңыз.
-3. Framework: **Other** / Output dir: **/** (root).
-4. Deploy басыңыз.
+1. [vercel.com/new](https://vercel.com/new) → GitHub repo-ны импорттаңыз.
+2. Framework: **Other** қалдырыңыз.
+3. **Deploy** басыңыз — `vercel.json` бәрін автоматты түрде дұрыстайды.
 
 ## Байланыс
 - Тел: +7 771 055 25 25
