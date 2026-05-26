@@ -210,15 +210,27 @@ function renderCart() {
   });
 }
 
+let savedScrollY = 0;
 function openCart() {
+  savedScrollY = window.scrollY;
   $('#cartDrawer').classList.add('open');
   $('#cartBackdrop').classList.add('open');
-  document.body.style.overflow = 'hidden';
+  // iOS-safe body scroll lock
+  document.body.style.position = 'fixed';
+  document.body.style.top = `-${savedScrollY}px`;
+  document.body.style.left = '0';
+  document.body.style.right = '0';
+  document.body.style.width = '100%';
 }
 function closeCart() {
   $('#cartDrawer').classList.remove('open');
   $('#cartBackdrop').classList.remove('open');
-  document.body.style.overflow = '';
+  document.body.style.position = '';
+  document.body.style.top = '';
+  document.body.style.left = '';
+  document.body.style.right = '';
+  document.body.style.width = '';
+  window.scrollTo(0, savedScrollY);
 }
 
 function sendCartToWhatsapp() {
@@ -309,6 +321,7 @@ function setupParallax() {
 function setupActiveTab() {
   const tabs = $$('#menuTabs button');
   if (!tabs.length) return;
+  const tabsEl = document.getElementById('menuTabs');
   const sections = MENU.map(c => document.getElementById('cat-' + c.id)).filter(Boolean);
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
@@ -316,8 +329,10 @@ function setupActiveTab() {
         const id = e.target.id.replace('cat-', '');
         tabs.forEach(b => b.classList.toggle('active', b.dataset.cat === id));
         const active = tabs.find(b => b.dataset.cat === id);
-        if (active && active.parentElement) {
-          active.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        if (active && tabsEl) {
+          // Scroll only the tabs container — avoids iOS page-jump caused by scrollIntoView
+          const target = active.offsetLeft - tabsEl.clientWidth / 2 + active.offsetWidth / 2;
+          tabsEl.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
         }
       }
     });
